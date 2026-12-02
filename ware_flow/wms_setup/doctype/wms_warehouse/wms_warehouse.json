@@ -1,0 +1,366 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:warehouse",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "warehouse",
+  "code",
+  "company",
+  "column_break_1",
+  "enabled",
+  "activated_on",
+  "section_break_2",
+  "receiving_location",
+  "packing_location",
+  "column_break_3",
+  "default_location",
+  "quarantine_location",
+  "section_break_4",
+  "putaway_strategy",
+  "pick_strategy",
+  "column_break_5",
+  "route_method",
+  "section_break_6",
+  "dock_x",
+  "dock_y",
+  "aisle_pitch",
+  "column_break_7",
+  "bay_width",
+  "aisle_length",
+  "back_cross_aisle",
+  "column_break_8",
+  "walk_speed",
+  "seconds_per_pick",
+  "section_break_9",
+  "location_count",
+  "occupied_locations",
+  "fill_percent",
+  "column_break_10",
+  "open_putaways",
+  "open_pick_lines",
+  "stats_updated_on"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "description": "An ERPNext warehouse (not a group). WareFlow tracks its stock by location.",
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "description": "Starts every location code and barcode, e.g. DC1-A-01-2.",
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Short Code",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "warehouse.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "WMS Active"
+  },
+  {
+   "fieldname": "activated_on",
+   "fieldtype": "Datetime",
+   "label": "Activated On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Created by <b>Activate</b> when empty.",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Standard Locations"
+  },
+  {
+   "description": "Stock received in ERPNext lands here and waits for putaway.",
+   "fieldname": "receiving_location",
+   "fieldtype": "Link",
+   "label": "Receiving Dock",
+   "options": "WMS Location"
+  },
+  {
+   "description": "Where picked goods are dropped when a wave has no pack station.",
+   "fieldname": "packing_location",
+   "fieldtype": "Link",
+   "label": "Packing Area",
+   "options": "WMS Location"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Stock that was in the warehouse before WMS, and corrections made in ERPNext.",
+   "fieldname": "default_location",
+   "fieldtype": "Link",
+   "label": "Unlocated Stock",
+   "options": "WMS Location"
+  },
+  {
+   "description": "Damaged and held stock.",
+   "fieldname": "quarantine_location",
+   "fieldtype": "Link",
+   "label": "Quarantine",
+   "options": "WMS Location"
+  },
+  {
+   "description": "Empty = WareFlow Settings.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Strategies"
+  },
+  {
+   "fieldname": "putaway_strategy",
+   "fieldtype": "Select",
+   "label": "Putaway Strategy",
+   "options": "\nConsolidate\nFixed Pick Face\nNearest Empty\nZone Fill"
+  },
+  {
+   "fieldname": "pick_strategy",
+   "fieldtype": "Select",
+   "label": "Pick Stock By",
+   "options": "\nFEFO\nFIFO\nFewest Locations"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "route_method",
+   "fieldtype": "Select",
+   "label": "Route",
+   "options": "\nNearest Neighbour\nS-Shape"
+  },
+  {
+   "description": "Aisles run front to back. Routes are measured from the dock along the aisles and cross aisles.",
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Layout"
+  },
+  {
+   "fieldname": "dock_x",
+   "fieldtype": "Float",
+   "label": "Dock X (m)",
+   "precision": "1"
+  },
+  {
+   "default": "-3",
+   "fieldname": "dock_y",
+   "fieldtype": "Float",
+   "label": "Dock Y (m)",
+   "precision": "1"
+  },
+  {
+   "default": "3",
+   "fieldname": "aisle_pitch",
+   "fieldtype": "Float",
+   "label": "Aisle Spacing (m)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1.2",
+   "fieldname": "bay_width",
+   "fieldtype": "Float",
+   "label": "Bay Width (m)",
+   "precision": "2"
+  },
+  {
+   "default": "30",
+   "fieldname": "aisle_length",
+   "fieldtype": "Float",
+   "label": "Aisle Length (m)",
+   "precision": "1"
+  },
+  {
+   "default": "1",
+   "fieldname": "back_cross_aisle",
+   "fieldtype": "Check",
+   "label": "Cross Aisle at the Back Too"
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "walk_speed",
+   "fieldtype": "Float",
+   "label": "Walking Speed (m/s)",
+   "precision": "2"
+  },
+  {
+   "default": "20",
+   "fieldname": "seconds_per_pick",
+   "fieldtype": "Float",
+   "label": "Seconds per Pick",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Now"
+  },
+  {
+   "fieldname": "location_count",
+   "fieldtype": "Int",
+   "label": "Locations",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "occupied_locations",
+   "fieldtype": "Int",
+   "label": "Occupied",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "fill_percent",
+   "fieldtype": "Percent",
+   "label": "Fill",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "open_putaways",
+   "fieldtype": "Int",
+   "label": "Open Putaways",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "open_pick_lines",
+   "fieldtype": "Int",
+   "label": "Open Pick Lines",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stats_updated_on",
+   "fieldtype": "Datetime",
+   "label": "Updated",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WMS Warehouse",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

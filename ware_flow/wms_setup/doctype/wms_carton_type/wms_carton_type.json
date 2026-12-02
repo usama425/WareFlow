@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:carton_name",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "carton_name",
+  "inner_length",
+  "inner_width",
+  "inner_height",
+  "column_break_1",
+  "inner_volume",
+  "max_weight",
+  "tare_weight",
+  "column_break_2",
+  "is_active",
+  "sort_order"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "carton_name",
+   "fieldtype": "Data",
+   "label": "Carton",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "inner_length",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Inner Length (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "inner_width",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Inner Width (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "inner_height",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Inner Height (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "inner_volume",
+   "fieldtype": "Float",
+   "label": "Inner Volume (m³)",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "max_weight",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Load Limit (kg)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "tare_weight",
+   "fieldtype": "Float",
+   "label": "Empty Weight (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WMS Carton Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "sort_order",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

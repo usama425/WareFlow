@@ -1,0 +1,506 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_break_1",
+  "section_break_2",
+  "default_warehouse",
+  "section_break_3",
+  "auto_putaway",
+  "putaway_strategy",
+  "max_fill_percent",
+  "column_break_4",
+  "require_location_scan",
+  "require_item_scan",
+  "allow_putaway_override",
+  "tab_break_5",
+  "section_break_6",
+  "pick_strategy",
+  "route_method",
+  "column_break_7",
+  "max_orders_per_wave",
+  "max_lines_per_wave",
+  "section_break_8",
+  "allow_short_pick",
+  "count_on_short_pick",
+  "tab_break_9",
+  "section_break_10",
+  "submit_delivery_notes",
+  "default_carton_type",
+  "column_break_11",
+  "weigh_cartons",
+  "weight_tolerance_percent",
+  "tab_break_12",
+  "section_break_13",
+  "blind_counts",
+  "recount_on_variance",
+  "auto_post_counts",
+  "column_break_14",
+  "count_tolerance_percent",
+  "count_tolerance_value",
+  "section_break_15",
+  "plan_counts_daily",
+  "locations_per_count",
+  "column_break_16",
+  "count_a_days",
+  "count_b_days",
+  "count_c_days",
+  "section_break_17",
+  "velocity_days",
+  "column_break_18",
+  "abc_a_percent",
+  "abc_b_percent",
+  "tab_break_19",
+  "section_break_20",
+  "auto_replenish",
+  "section_break_21",
+  "notify_exceptions",
+  "daily_digest",
+  "column_break_22",
+  "task_overdue_hours",
+  "section_break_23",
+  "read_gs1",
+  "scan_sound",
+  "column_break_24",
+  "scan_log_days"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_break_1",
+   "fieldtype": "Tab Break",
+   "label": "Putaway"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Warehouse"
+  },
+  {
+   "description": "Chosen on the WMS pages until a user picks another one.",
+   "fieldname": "default_warehouse",
+   "fieldtype": "Link",
+   "label": "Default Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "description": "Stock that ERPNext receives into a WMS warehouse lands on its receiving dock. WareFlow then suggests a location for it.",
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Putaway"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_putaway",
+   "fieldtype": "Check",
+   "label": "Create Putaway Tasks for Stock Received at the Dock"
+  },
+  {
+   "default": "Consolidate",
+   "description": "Used when no putaway rule matches. Consolidate = next to the same item first, then the nearest empty location.",
+   "fieldname": "putaway_strategy",
+   "fieldtype": "Select",
+   "label": "Default Putaway Strategy",
+   "options": "Consolidate\nFixed Pick Face\nNearest Empty\nZone Fill"
+  },
+  {
+   "default": "95",
+   "fieldname": "max_fill_percent",
+   "fieldtype": "Percent",
+   "label": "Fill Locations up to (%)"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_location_scan",
+   "fieldtype": "Check",
+   "label": "Operators Must Scan the Location"
+  },
+  {
+   "default": "1",
+   "fieldname": "require_item_scan",
+   "fieldtype": "Check",
+   "label": "Operators Must Scan the Item"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_putaway_override",
+   "fieldtype": "Check",
+   "label": "Allow Putting Away Somewhere Else (With a Reason)"
+  },
+  {
+   "fieldname": "tab_break_5",
+   "fieldtype": "Tab Break",
+   "label": "Picking"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Waves"
+  },
+  {
+   "default": "FEFO",
+   "description": "FEFO = first expiry first out. FIFO = what has been in its location longest. Fewest Locations = as few stops as possible.",
+   "fieldname": "pick_strategy",
+   "fieldtype": "Select",
+   "label": "Pick Stock By",
+   "options": "FEFO\nFIFO\nFewest Locations"
+  },
+  {
+   "default": "Nearest Neighbour",
+   "description": "Nearest Neighbour is improved with 2-opt. S-Shape walks every aisle with a pick end to end.",
+   "fieldname": "route_method",
+   "fieldtype": "Select",
+   "label": "Route",
+   "options": "Nearest Neighbour\nS-Shape"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "25",
+   "fieldname": "max_orders_per_wave",
+   "fieldtype": "Int",
+   "label": "Orders per Wave (Max)"
+  },
+  {
+   "default": "300",
+   "fieldname": "max_lines_per_wave",
+   "fieldtype": "Int",
+   "label": "Pick Lines per Wave (Max)"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Short Picks"
+  },
+  {
+   "default": "1",
+   "description": "The picker reports what was found. The rest is picked from another location if there is one.",
+   "fieldname": "allow_short_pick",
+   "fieldtype": "Check",
+   "label": "Allow Short Picks"
+  },
+  {
+   "default": "1",
+   "fieldname": "count_on_short_pick",
+   "fieldtype": "Check",
+   "label": "Count the Location After a Short Pick"
+  },
+  {
+   "fieldname": "tab_break_9",
+   "fieldtype": "Tab Break",
+   "label": "Packing"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Packing"
+  },
+  {
+   "default": "1",
+   "description": "Off = the Delivery Note is left as a draft for the office to check.",
+   "fieldname": "submit_delivery_notes",
+   "fieldtype": "Check",
+   "label": "Submit the Delivery Note When an Order Is Packed"
+  },
+  {
+   "fieldname": "default_carton_type",
+   "fieldtype": "Link",
+   "label": "Default Carton",
+   "options": "WMS Carton Type"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "weigh_cartons",
+   "fieldtype": "Check",
+   "label": "Weigh Every Carton"
+  },
+  {
+   "default": "10",
+   "description": "The weighed carton is compared with its contents plus the empty carton.",
+   "fieldname": "weight_tolerance_percent",
+   "fieldtype": "Percent",
+   "label": "Weight Check Tolerance (%)"
+  },
+  {
+   "fieldname": "tab_break_12",
+   "fieldtype": "Tab Break",
+   "label": "Counting"
+  },
+  {
+   "fieldname": "section_break_13",
+   "fieldtype": "Section Break",
+   "label": "Cycle Counts"
+  },
+  {
+   "default": "1",
+   "description": "Counters don't see the quantity WareFlow expects.",
+   "fieldname": "blind_counts",
+   "fieldtype": "Check",
+   "label": "Blind Counts"
+  },
+  {
+   "default": "1",
+   "fieldname": "recount_on_variance",
+   "fieldtype": "Check",
+   "label": "Recount Lines Outside the Tolerance"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_post_counts",
+   "fieldtype": "Check",
+   "label": "Post Counts Within Tolerance Without Approval"
+  },
+  {
+   "fieldname": "column_break_14",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "2",
+   "fieldname": "count_tolerance_percent",
+   "fieldtype": "Percent",
+   "label": "Tolerance (%)"
+  },
+  {
+   "default": "50",
+   "fieldname": "count_tolerance_value",
+   "fieldtype": "Currency",
+   "label": "Tolerance (Value per Line)"
+  },
+  {
+   "description": "Every night WareFlow plans counts for the locations that are due, by the velocity class of what they hold.",
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Planned Counts"
+  },
+  {
+   "default": "1",
+   "fieldname": "plan_counts_daily",
+   "fieldtype": "Check",
+   "label": "Plan Cycle Counts Every Night"
+  },
+  {
+   "default": "25",
+   "fieldname": "locations_per_count",
+   "fieldtype": "Int",
+   "label": "Locations per Planned Count"
+  },
+  {
+   "fieldname": "column_break_16",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "count_a_days",
+   "fieldtype": "Int",
+   "label": "Count Class A Every (Days)"
+  },
+  {
+   "default": "90",
+   "fieldname": "count_b_days",
+   "fieldtype": "Int",
+   "label": "Count Class B Every (Days)"
+  },
+  {
+   "default": "180",
+   "fieldname": "count_c_days",
+   "fieldtype": "Int",
+   "label": "Count Class C Every (Days)"
+  },
+  {
+   "fieldname": "section_break_17",
+   "fieldtype": "Section Break",
+   "label": "Velocity (ABC)"
+  },
+  {
+   "default": "90",
+   "fieldname": "velocity_days",
+   "fieldtype": "Int",
+   "label": "Velocity From the Last (Days)"
+  },
+  {
+   "fieldname": "column_break_18",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "80",
+   "fieldname": "abc_a_percent",
+   "fieldtype": "Percent",
+   "label": "Class A: Items Making Up (%) of Picks"
+  },
+  {
+   "default": "95",
+   "fieldname": "abc_b_percent",
+   "fieldtype": "Percent",
+   "label": "Class B: up to (%)"
+  },
+  {
+   "fieldname": "tab_break_19",
+   "fieldtype": "Tab Break",
+   "label": "Alerts"
+  },
+  {
+   "fieldname": "section_break_20",
+   "fieldtype": "Section Break",
+   "label": "Replenishment"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_replenish",
+   "fieldtype": "Check",
+   "label": "Create Replenishment Tasks When a Pick Face Runs Low"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Notifications"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_exceptions",
+   "fieldtype": "Check",
+   "label": "Email Supervisors About Exceptions"
+  },
+  {
+   "default": "1",
+   "fieldname": "daily_digest",
+   "fieldtype": "Check",
+   "label": "Daily Digest to WMS Managers (07:00)"
+  },
+  {
+   "fieldname": "column_break_22",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "4",
+   "fieldname": "task_overdue_hours",
+   "fieldtype": "Int",
+   "label": "Alert When a Task Is Open Longer Than (Hours)"
+  },
+  {
+   "fieldname": "section_break_23",
+   "fieldtype": "Section Break",
+   "label": "Scanning"
+  },
+  {
+   "default": "1",
+   "fieldname": "read_gs1",
+   "fieldtype": "Check",
+   "label": "Read GS1 Barcodes (GTIN, Batch, Expiry, Quantity)"
+  },
+  {
+   "default": "1",
+   "fieldname": "scan_sound",
+   "fieldtype": "Check",
+   "label": "Beep on Scans"
+  },
+  {
+   "fieldname": "column_break_24",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "90",
+   "fieldname": "scan_log_days",
+   "fieldtype": "Int",
+   "label": "Keep Scan Logs for (Days)"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WareFlow Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

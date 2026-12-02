@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:user",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "operator_name",
+  "warehouses",
+  "column_break_1",
+  "active",
+  "equipment",
+  "section_break_2",
+  "can_putaway",
+  "can_pick",
+  "can_pack",
+  "column_break_3",
+  "can_move",
+  "can_count",
+  "section_break_4",
+  "last_location",
+  "column_break_5",
+  "last_scan_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "bold": 1,
+   "fetch_from": "user.full_name",
+   "fieldname": "operator_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "description": "Operators only see the tasks, waves and stock of these warehouses.",
+   "fieldname": "warehouses",
+   "fieldtype": "Table MultiSelect",
+   "label": "Warehouses",
+   "options": "WMS Operator Warehouse"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "equipment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Equipment",
+   "options": "\nRF Scanner\nForklift\nReach Truck\nPallet Jack\nPicking Cart"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Allowed Tasks"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_putaway",
+   "fieldtype": "Check",
+   "label": "Putaway"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_pick",
+   "fieldtype": "Check",
+   "label": "Picking"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_pack",
+   "fieldtype": "Check",
+   "label": "Packing"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_move",
+   "fieldtype": "Check",
+   "label": "Moves and Replenishment"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_count",
+   "fieldtype": "Check",
+   "label": "Cycle Counts"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Now"
+  },
+  {
+   "fieldname": "last_location",
+   "fieldtype": "Link",
+   "label": "Last Seen At",
+   "no_copy": 1,
+   "options": "WMS Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_scan_on",
+   "fieldtype": "Datetime",
+   "label": "Last Scan",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Operations",
+ "name": "WMS Operator",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "operator_name",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "operator_name",
+ "track_changes": 1
+}

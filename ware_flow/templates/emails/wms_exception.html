@@ -1,0 +1,13 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="margin: 0 0 12px;"><span style="display: inline-block; background: #fff4e6; color: #d9480f; font-weight: 700; padding: 2px 10px; border-radius: 10px;">{{ _(doc.exception_type)|e }}</span></p>
+	<p style="margin: 0 0 12px;">{{ _("Reported by {0} in {1}.").format(frappe.get_fullname(doc.reported_by)|e, doc.warehouse|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		{% if doc.location %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Location") }}</td><td style="font-family: monospace; font-weight: 700;">{{ doc.location|e }}</td></tr>{% endif %}
+		{% if doc.item_code %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Item") }}</td><td>{{ doc.item_code|e }}{% if doc.batch_no %} · {{ _("Batch") }} {{ doc.batch_no|e }}{% endif %}</td></tr>{% endif %}
+		{% if doc.qty %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Quantity") }}</td><td>{{ frappe.format_value(doc.qty, {"fieldtype": "Float"}) }}</td></tr>{% endif %}
+		{% if doc.reference_name %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("From") }}</td><td>{{ _(doc.reference_type)|e }} {{ doc.reference_name|e }}</td></tr>{% endif %}
+	</table>
+	{% if doc.description %}<p style="margin: 0 0 14px; padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ doc.description|e }}</p>{% endif %}
+	{% if doc.cycle_count or doc.move_task %}<p style="margin: 0 0 14px; color: #2b8a3e;">{% if doc.cycle_count %}{{ _("A count of the location was started ({0}).").format(doc.cycle_count|e) }} {% endif %}{% if doc.move_task %}{{ _("A move to quarantine was created ({0}).").format(doc.move_task|e) }}{% endif %}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the exception") }}</a></p>
+</div>

@@ -1,0 +1,55 @@
+{
+ "app": "ware_flow",
+ "creation": "2026-11-29 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "house",
+   "link_to": "WMS Setup",
+   "link_type": "Sidebar",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "package-open",
+   "link_to": "WMS Inbound",
+   "link_type": "Sidebar",
+   "title": "Inbound"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "truck",
+   "link_to": "WMS Outbound",
+   "link_type": "Sidebar",
+   "title": "Outbound"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "boxes",
+   "link_to": "WMS Inventory",
+   "link_type": "Sidebar",
+   "title": "Inventory"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "scan-line",
+   "link_to": "WMS Operations",
+   "link_type": "Sidebar",
+   "title": "Operations"
+  }
+ ],
+ "modified": "2026-11-29 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "ware_flow",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

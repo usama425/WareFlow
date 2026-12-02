@@ -1,0 +1,14 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="margin: 0 0 12px;">{{ _("Hello,") }}</p>
+	<p style="margin: 0 0 12px;">{{ _("Your {0} slot at {1} is confirmed.").format(_(doc.direction).lower()|e, (warehouse or doc.warehouse)|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Arrive") }}</td><td><b>{{ frappe.format_value(doc.scheduled_start, {"fieldtype": "Datetime"}) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Slot ends") }}</td><td>{{ frappe.format_value(doc.scheduled_end, {"fieldtype": "Datetime"}) }}</td></tr>
+		{% if doc.dock_door %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Dock door") }}</td><td style="font-family: monospace; font-weight: 700;">{{ doc.dock_door|e }}</td></tr>{% endif %}
+		{% if doc.vehicle_no %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Vehicle") }}</td><td>{{ doc.vehicle_no|e }}</td></tr>{% endif %}
+		{% if doc.purchase_order %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Purchase order") }}</td><td>{{ doc.purchase_order|e }}</td></tr>{% endif %}
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Reference") }}</td><td>{{ doc.name|e }}</td></tr>
+	</table>
+	{% if doc.notes %}<p style="margin: 0 0 14px; padding: 10px 12px; background: #f8f9fa; border-radius: 6px;">{{ doc.notes|e }}</p>{% endif %}
+	<p style="margin: 0; color: #6b7280;">{{ _("Please arrive on time: late arrivals may have to wait for the next free door.") }}</p>
+</div>

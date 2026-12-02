@@ -1,0 +1,12 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="margin: 0 0 12px;">{{ _("Wave {0} is ready to pick in {1}.").format(doc.name|e, doc.warehouse|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Orders") }}</td><td>{{ doc.orders|length }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Picks") }}</td><td>{{ doc.total_lines }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Walk") }}</td><td>{{ frappe.format_value(doc.route_distance, {"fieldtype": "Float", "precision": 0}) }} m ({{ _("{0}% shorter than order by order").format(frappe.format_value(doc.distance_saved, {"fieldtype": "Float", "precision": 0})) }})</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("About") }}</td><td>{{ (doc.estimated_minutes or 0)|round|int }} {{ _("minutes") }}</td></tr>
+		{% if doc.priority != "Normal" %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Priority") }}</td><td><b>{{ _(doc.priority)|e }}</b></td></tr>{% endif %}
+	</table>
+	<p style="margin: 18px 0;"><a href="{{ site_url }}/desk/wms-scanner" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the scanner") }}</a>
+		&nbsp; <a href="{{ link }}" style="color: #0b7285;">{{ _("View the wave") }}</a></p>
+</div>

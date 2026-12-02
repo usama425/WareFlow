@@ -1,0 +1,252 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:rule_name",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "rule_name",
+  "warehouse",
+  "priority",
+  "enabled",
+  "section_break_1",
+  "item_code",
+  "item_group",
+  "storage_class",
+  "column_break_2",
+  "velocity_class",
+  "expiry_within_days",
+  "min_qty",
+  "section_break_3",
+  "strategy",
+  "target_zone",
+  "target_location_type",
+  "column_break_4",
+  "max_fill_percent",
+  "allow_split",
+  "section_break_5",
+  "summary"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "rule_name",
+   "fieldtype": "Data",
+   "label": "Rule",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "10",
+   "description": "Lower runs first. The first rule that matches decides.",
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Priority"
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Enabled"
+  },
+  {
+   "description": "Every condition that is filled in must hold.",
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break",
+   "label": "When"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "search_index": 1
+  },
+  {
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "label": "Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "storage_class",
+   "fieldtype": "Select",
+   "label": "Storage Class",
+   "options": "\nGeneral\nChilled\nFrozen\nHazardous\nHigh Value\nBulky"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "velocity_class",
+   "fieldtype": "Select",
+   "label": "Velocity Class",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "fieldname": "expiry_within_days",
+   "fieldtype": "Int",
+   "label": "Batch Expires Within (Days)"
+  },
+  {
+   "fieldname": "min_qty",
+   "fieldtype": "Float",
+   "label": "Quantity at Least",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Then"
+  },
+  {
+   "default": "Consolidate",
+   "fieldname": "strategy",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Strategy",
+   "options": "Consolidate\nFixed Pick Face\nNearest Empty\nZone Fill",
+   "reqd": 1
+  },
+  {
+   "fieldname": "target_zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "WMS Zone"
+  },
+  {
+   "fieldname": "target_location_type",
+   "fieldtype": "Select",
+   "label": "Location Type",
+   "options": "\nStorage\nPick Face\nBulk\nQuarantine"
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = WareFlow Settings.",
+   "fieldname": "max_fill_percent",
+   "fieldtype": "Percent",
+   "label": "Fill up to (%)"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_split",
+   "fieldtype": "Check",
+   "label": "Split Across Locations When One Is Not Enough"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "summary",
+   "fieldtype": "Small Text",
+   "label": "In Words",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Inbound",
+ "name": "WMS Putaway Rule",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "sort_field": "priority",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,19 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="margin: 0 0 14px;">{{ _("Here is how the warehouses did on {0}.").format(frappe.format_value(date, {"fieldtype": "Date"})) }}</p>
+	{% for w in warehouses %}
+	<h3 style="margin: 18px 0 8px; font-size: 16px; color: #0b5563;">{{ w.warehouse|e }}</h3>
+	<table style="border-collapse: collapse; width: 100%; font-size: 13px;">
+		<tr>
+			<td style="padding: 8px; background: #e3fafc; border-radius: 6px 0 0 6px;"><div style="font-size: 20px; font-weight: 800;">{{ w.putaways }}</div><div style="color: #6b7280;">{{ _("put away") }}{% if w.putaways %} · {{ _("{0} min dock to stock").format(w.dock_to_stock) }}{% endif %}</div></td>
+			<td style="padding: 8px; background: #f3f0ff;"><div style="font-size: 20px; font-weight: 800;">{{ w.picks }}</div><div style="color: #6b7280;">{{ _("picks") }}{% if w.shorts %} · <span style="color: #c92a2a;">{{ _("{0} short").format(w.shorts) }}</span>{% endif %}</div></td>
+			<td style="padding: 8px; background: #ebfbee;"><div style="font-size: 20px; font-weight: 800;">{{ w.shipped }}</div><div style="color: #6b7280;">{{ _("orders shipped") }}</div></td>
+			<td style="padding: 8px; background: #fff9db; border-radius: 0 6px 6px 0;"><div style="font-size: 20px; font-weight: 800;">{{ w.counts }}</div><div style="color: #6b7280;">{{ _("counts posted") }}{% if w.accuracy is not none %} · {{ w.accuracy }}%{% endif %}</div></td>
+		</tr>
+	</table>
+	<p style="margin: 8px 0 0; color: #6b7280; font-size: 13px;">
+		{{ _("Waiting now: {0} putaway(s), {1} open exception(s), {2} count(s) to approve.").format(w.open_putaways, w.open_exceptions, w.to_approve) }}
+		{% if w.followed is not none %}{{ _("Operators followed {0}% of putaway suggestions.").format(w.followed) }}{% endif %}
+	</p>
+	{% endfor %}
+	<p style="margin: 22px 0 0;"><a href="{{ site_url }}/desk/wms-control-tower" style="color: #0b7285; font-weight: 600;">{{ _("Open the Control Tower") }}</a></p>
+</div>

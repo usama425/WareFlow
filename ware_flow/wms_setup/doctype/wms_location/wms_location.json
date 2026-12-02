@@ -1,0 +1,363 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-11-29 10:00:00.000000",
+ "default_print_format": "WMS Location Label",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "location_code",
+  "warehouse",
+  "zone",
+  "column_break_1",
+  "location_type",
+  "status",
+  "block_reason",
+  "section_break_2",
+  "aisle",
+  "bay",
+  "level",
+  "position",
+  "column_break_3",
+  "pick_sequence",
+  "x",
+  "y",
+  "section_break_4",
+  "max_volume",
+  "max_weight",
+  "column_break_5",
+  "max_items",
+  "allow_mixed_batches",
+  "storage_class",
+  "section_break_6",
+  "occupancy",
+  "fill_percent",
+  "qty_on_hand",
+  "item_count",
+  "column_break_7",
+  "used_volume",
+  "used_weight",
+  "velocity_class",
+  "column_break_8",
+  "last_movement_on",
+  "last_counted_on"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "description": "Printed as the barcode. Empty = built from the warehouse code, aisle, bay and level.",
+   "fieldname": "location_code",
+   "fieldtype": "Data",
+   "label": "Location Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Zone",
+   "options": "WMS Zone",
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Storage",
+   "fieldname": "location_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Type",
+   "options": "Storage\nPick Face\nBulk\nReceiving\nStaging\nPacking\nDock Door\nQuarantine\nReturns",
+   "reqd": 1
+  },
+  {
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Active\nBlocked\nCounting"
+  },
+  {
+   "depends_on": "eval:doc.status=='Blocked'",
+   "fieldname": "block_reason",
+   "fieldtype": "Small Text",
+   "label": "Why Blocked"
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Position"
+  },
+  {
+   "fieldname": "aisle",
+   "fieldtype": "Data",
+   "label": "Aisle"
+  },
+  {
+   "fieldname": "bay",
+   "fieldtype": "Int",
+   "label": "Bay"
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level"
+  },
+  {
+   "fieldname": "position",
+   "fieldtype": "Int",
+   "label": "Position"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = the order of aisle, bay and level.",
+   "fieldname": "pick_sequence",
+   "fieldtype": "Int",
+   "label": "Walk Sequence"
+  },
+  {
+   "description": "Empty = worked out from the aisle and bay.",
+   "fieldname": "x",
+   "fieldtype": "Float",
+   "label": "X (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "y",
+   "fieldtype": "Float",
+   "label": "Y (m)",
+   "precision": "2"
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "max_volume",
+   "fieldtype": "Float",
+   "label": "Volume (m³)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "max_weight",
+   "fieldtype": "Float",
+   "label": "Weight Limit (kg)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "0 = any number.",
+   "fieldname": "max_items",
+   "fieldtype": "Int",
+   "label": "Different Items Allowed"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_mixed_batches",
+   "fieldtype": "Check",
+   "label": "Allow Different Batches of an Item"
+  },
+  {
+   "description": "Empty = the zone's.",
+   "fieldname": "storage_class",
+   "fieldtype": "Select",
+   "label": "Storage Class",
+   "options": "\nGeneral\nChilled\nFrozen\nHazardous\nHigh Value\nBulky"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Now"
+  },
+  {
+   "default": "Empty",
+   "fieldname": "occupancy",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Occupancy",
+   "no_copy": 1,
+   "options": "Empty\nPartial\nFull",
+   "read_only": 1
+  },
+  {
+   "fieldname": "fill_percent",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Fill",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty_on_hand",
+   "fieldtype": "Float",
+   "label": "Units Here",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_count",
+   "fieldtype": "Int",
+   "label": "Items Here",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "used_volume",
+   "fieldtype": "Float",
+   "label": "Volume Used (m³)",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "used_weight",
+   "fieldtype": "Float",
+   "label": "Weight Here (kg)",
+   "no_copy": 1,
+   "precision": "1",
+   "read_only": 1
+  },
+  {
+   "fieldname": "velocity_class",
+   "fieldtype": "Select",
+   "label": "Velocity",
+   "no_copy": 1,
+   "options": "\nA\nB\nC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_8",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_movement_on",
+   "fieldtype": "Datetime",
+   "label": "Last Movement",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_counted_on",
+   "fieldtype": "Date",
+   "label": "Last Counted",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WMS Location",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "warehouse,zone,location_type",
+ "sort_field": "name",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

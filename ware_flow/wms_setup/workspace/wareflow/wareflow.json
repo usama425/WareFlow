@@ -1,0 +1,553 @@
+{
+ "charts": [
+  {
+   "chart_name": "WMS Putaways per Day",
+   "label": "WMS Putaways per Day"
+  },
+  {
+   "chart_name": "WMS Exceptions by Type",
+   "label": "WMS Exceptions by Type"
+  },
+  {
+   "chart_name": "WMS Orders Shipped",
+   "label": "WMS Orders Shipped"
+  },
+  {
+   "chart_name": "WMS Locations by Occupancy",
+   "label": "WMS Locations by Occupancy"
+  }
+ ],
+ "content": "[{\"id\": \"wfw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Today in the Warehouse</b></span>\", \"col\": 12}}, {\"id\": \"wfw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Putaways Waiting\", \"col\": 3}}, {\"id\": \"wfw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Moves Waiting\", \"col\": 3}}, {\"id\": \"wfw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Waves Picking\", \"col\": 3}}, {\"id\": \"wfw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Orders Packed Today\", \"col\": 3}}, {\"id\": \"wfw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Open Exceptions\", \"col\": 3}}, {\"id\": \"wfw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Counts to Approve\", \"col\": 3}}, {\"id\": \"wfw0000007\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Dock Today\", \"col\": 3}}, {\"id\": \"wfw0000008\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"WMS Locations Full\", \"col\": 3}}, {\"id\": \"wfw0000009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"wfw0000010\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Work</b></span>\", \"col\": 12}}, {\"id\": \"wfw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Scanner\", \"col\": 4}}, {\"id\": \"wfw0000012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pack Station\", \"col\": 4}}, {\"id\": \"wfw0000013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Wave Planner\", \"col\": 4}}, {\"id\": \"wfw0000014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Control Tower\", \"col\": 4}}, {\"id\": \"wfw0000015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Warehouse Map\", \"col\": 4}}, {\"id\": \"wfw0000016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Putaway Tasks\", \"col\": 4}}, {\"id\": \"wfw0000017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"wfw0000018\", \"type\": \"chart\", \"data\": {\"chart_name\": \"WMS Putaways per Day\", \"col\": 8}}, {\"id\": \"wfw0000019\", \"type\": \"chart\", \"data\": {\"chart_name\": \"WMS Exceptions by Type\", \"col\": 4}}, {\"id\": \"wfw0000020\", \"type\": \"chart\", \"data\": {\"chart_name\": \"WMS Orders Shipped\", \"col\": 8}}, {\"id\": \"wfw0000021\", \"type\": \"chart\", \"data\": {\"chart_name\": \"WMS Locations by Occupancy\", \"col\": 4}}, {\"id\": \"wfw0000022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"wfw0000023\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Modules</b></span>\", \"col\": 12}}, {\"id\": \"wfw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Daily Work\", \"col\": 4}}, {\"id\": \"wfw0000025\", \"type\": \"card\", \"data\": {\"card_name\": \"Stock\", \"col\": 4}}, {\"id\": \"wfw0000026\", \"type\": \"card\", \"data\": {\"card_name\": \"Inbound and Dock\", \"col\": 4}}, {\"id\": \"wfw0000027\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"wfw0000028\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-11-29 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "stock",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "WareFlow",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Daily Work",
+   "link_count": 8,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Scanner",
+   "link_count": 0,
+   "link_to": "wms-scanner",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pack Station",
+   "link_count": 0,
+   "link_to": "wms-pack-station",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Wave Planner",
+   "link_count": 0,
+   "link_to": "wms-wave-planner",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Control Tower",
+   "link_count": 0,
+   "link_to": "wms-control-tower",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Putaway Task",
+   "link_count": 0,
+   "link_to": "WMS Putaway Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Move Task",
+   "link_count": 0,
+   "link_to": "WMS Move Task",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Pick Wave",
+   "link_count": 0,
+   "link_to": "WMS Pick Wave",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Packing",
+   "link_count": 0,
+   "link_to": "WMS Packing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Stock",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Location Stock",
+   "link_count": 0,
+   "link_to": "WMS Location Stock",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Stock Ledger",
+   "link_count": 0,
+   "link_to": "WMS Stock Ledger",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Cycle Count",
+   "link_count": 0,
+   "link_to": "WMS Cycle Count",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Exception",
+   "link_count": 0,
+   "link_to": "WMS Exception",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Handling Unit",
+   "link_count": 0,
+   "link_to": "WMS Handling Unit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Inbound and Dock",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Dock Appointment",
+   "link_count": 0,
+   "link_to": "WMS Dock Appointment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Putaway Rule",
+   "link_count": 0,
+   "link_to": "WMS Putaway Rule",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Carrier",
+   "link_count": 0,
+   "link_to": "WMS Carrier",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Location Stock",
+   "link_count": 0,
+   "link_to": "WMS Location Stock",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Stock Discrepancy",
+   "link_count": 0,
+   "link_to": "WMS Stock Discrepancy",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Location Utilisation",
+   "link_count": 0,
+   "link_to": "WMS Location Utilisation",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Expiry Risk",
+   "link_count": 0,
+   "link_to": "WMS Expiry Risk",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Replenishment Needs",
+   "link_count": 0,
+   "link_to": "WMS Replenishment Needs",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Putaway Performance",
+   "link_count": 0,
+   "link_to": "WMS Putaway Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Pick Productivity",
+   "link_count": 0,
+   "link_to": "WMS Pick Productivity",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Wave Summary",
+   "link_count": 0,
+   "link_to": "WMS Wave Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS Count Accuracy",
+   "link_count": 0,
+   "link_to": "WMS Count Accuracy",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "WMS ABC Velocity",
+   "link_count": 0,
+   "link_to": "WMS ABC Velocity",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 10,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WareFlow Settings",
+   "link_count": 0,
+   "link_to": "WareFlow Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Warehouse",
+   "link_count": 0,
+   "link_to": "WMS Warehouse",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Zone",
+   "link_count": 0,
+   "link_to": "WMS Zone",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Location",
+   "link_count": 0,
+   "link_to": "WMS Location",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Warehouse Map",
+   "link_count": 0,
+   "link_to": "wms-warehouse-map",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Item Profile",
+   "link_count": 0,
+   "link_to": "WMS Item Profile",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Carton Type",
+   "link_count": 0,
+   "link_to": "WMS Carton Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Pack Station",
+   "link_count": 0,
+   "link_to": "WMS Pack Station",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Operator",
+   "link_count": 0,
+   "link_to": "WMS Operator",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "WMS Scan Log",
+   "link_count": 0,
+   "link_to": "WMS Scan Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WareFlow",
+ "number_cards": [
+  {
+   "label": "WMS Putaways Waiting",
+   "number_card_name": "WMS Putaways Waiting"
+  },
+  {
+   "label": "WMS Moves Waiting",
+   "number_card_name": "WMS Moves Waiting"
+  },
+  {
+   "label": "WMS Waves Picking",
+   "number_card_name": "WMS Waves Picking"
+  },
+  {
+   "label": "WMS Orders Packed Today",
+   "number_card_name": "WMS Orders Packed Today"
+  },
+  {
+   "label": "WMS Open Exceptions",
+   "number_card_name": "WMS Open Exceptions"
+  },
+  {
+   "label": "WMS Counts to Approve",
+   "number_card_name": "WMS Counts to Approve"
+  },
+  {
+   "label": "WMS Dock Today",
+   "number_card_name": "WMS Dock Today"
+  },
+  {
+   "label": "WMS Locations Full",
+   "number_card_name": "WMS Locations Full"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "WMS Manager"
+  },
+  {
+   "role": "WMS Supervisor"
+  },
+  {
+   "role": "WMS Operator"
+  },
+  {
+   "role": "WMS Inventory Controller"
+  },
+  {
+   "role": "Stock Manager"
+  }
+ ],
+ "sequence_id": 20.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Scanner",
+   "link_to": "wms-scanner",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "",
+   "label": "Pack Station",
+   "link_to": "wms-pack-station",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Purple",
+   "doc_view": "",
+   "label": "Wave Planner",
+   "link_to": "wms-wave-planner",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Cyan",
+   "doc_view": "",
+   "label": "Control Tower",
+   "link_to": "wms-control-tower",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Yellow",
+   "doc_view": "",
+   "label": "Warehouse Map",
+   "link_to": "wms-warehouse-map",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Putaway Tasks",
+   "link_to": "WMS Putaway Task",
+   "stats_filter": "[[\"WMS Putaway Task\", \"status\", \"in\", [\"Open\", \"In Progress\"]]]",
+   "type": "DocType"
+  }
+ ],
+ "title": "WareFlow"
+}

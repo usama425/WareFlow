@@ -1,0 +1,348 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-11-29 10:00:00.000000",
+ "default_print_format": "WMS Count Sheet",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "warehouse",
+  "count_type",
+  "zone",
+  "item_code",
+  "velocity_class",
+  "column_break_1",
+  "status",
+  "scheduled_date",
+  "blind_count",
+  "assigned_to",
+  "exception",
+  "section_break_2",
+  "lines",
+  "section_break_3",
+  "accuracy",
+  "total_lines",
+  "counted_lines",
+  "variance_lines",
+  "column_break_4",
+  "variance_qty",
+  "variance_value",
+  "absolute_variance_value",
+  "column_break_5",
+  "started_on",
+  "counted_on",
+  "approved_by",
+  "approved_on",
+  "stock_reconciliation",
+  "section_break_6",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "CC-.YYYY.-.####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CC-.YYYY.-.####",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "warehouse",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Warehouse",
+   "options": "Warehouse",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "Locations",
+   "fieldname": "count_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Count",
+   "options": "Locations\nZone\nItem\nVelocity Class\nException"
+  },
+  {
+   "depends_on": "eval:doc.count_type=='Zone'",
+   "fieldname": "zone",
+   "fieldtype": "Link",
+   "label": "Zone",
+   "options": "WMS Zone"
+  },
+  {
+   "depends_on": "eval:doc.count_type=='Item'",
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "depends_on": "eval:doc.count_type=='Velocity Class'",
+   "fieldname": "velocity_class",
+   "fieldtype": "Select",
+   "label": "Velocity Class",
+   "options": "\nA\nB\nC"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "no_copy": 1,
+   "options": "Draft\nIn Progress\nRecount\nPending Approval\nPosted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "scheduled_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Count On"
+  },
+  {
+   "description": "Counters don't see the expected quantity.",
+   "fieldname": "blind_count",
+   "fieldtype": "Check",
+   "label": "Blind Count"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Counter",
+   "options": "User"
+  },
+  {
+   "fieldname": "exception",
+   "fieldtype": "Link",
+   "label": "From Exception",
+   "no_copy": 1,
+   "options": "WMS Exception",
+   "read_only": 1
+  },
+  {
+   "description": "One line per item and batch expected in each location. Counters add what they find that isn't listed.",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "no_copy": 1,
+   "options": "WMS Count Line"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "description": "Lines whose count matched within the tolerance.",
+   "fieldname": "accuracy",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Accuracy (IRA)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_lines",
+   "fieldtype": "Int",
+   "label": "Lines",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "counted_lines",
+   "fieldtype": "Int",
+   "label": "Counted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_lines",
+   "fieldtype": "Int",
+   "label": "Lines With a Variance",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "variance_qty",
+   "fieldtype": "Float",
+   "label": "Net Variance (Units)",
+   "no_copy": 1,
+   "precision": "3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "variance_value",
+   "fieldtype": "Currency",
+   "label": "Net Variance (Value)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "absolute_variance_value",
+   "fieldtype": "Currency",
+   "label": "Total Variance (Value)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "started_on",
+   "fieldtype": "Datetime",
+   "label": "Started",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "counted_on",
+   "fieldtype": "Datetime",
+   "label": "Counted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_reconciliation",
+   "fieldtype": "Link",
+   "label": "Stock Reconciliation",
+   "no_copy": 1,
+   "options": "Stock Reconciliation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Inventory",
+ "name": "WMS Cycle Count",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "warehouse,status,count_type",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,300 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:item_code",
+ "creation": "2026-11-29 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_code",
+  "item_name",
+  "item_group",
+  "stock_uom",
+  "column_break_1",
+  "storage_class",
+  "preferred_zone",
+  "fragile",
+  "section_break_2",
+  "unit_length",
+  "unit_width",
+  "unit_height",
+  "unit_volume",
+  "column_break_3",
+  "unit_weight",
+  "case_qty",
+  "pallet_qty",
+  "section_break_4",
+  "slots",
+  "section_break_5",
+  "velocity_class",
+  "picks_90d",
+  "units_90d",
+  "column_break_6",
+  "last_picked_on",
+  "velocity_updated_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "search_index": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.item_group",
+   "fieldname": "item_group",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Item Group",
+   "options": "Item Group",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "item_code.stock_uom",
+   "fieldname": "stock_uom",
+   "fieldtype": "Link",
+   "label": "Stock UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "General",
+   "fieldname": "storage_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Storage Class",
+   "options": "General\nChilled\nFrozen\nHazardous\nHigh Value\nBulky"
+  },
+  {
+   "fieldname": "preferred_zone",
+   "fieldtype": "Link",
+   "label": "Preferred Zone",
+   "options": "WMS Zone"
+  },
+  {
+   "fieldname": "fragile",
+   "fieldtype": "Check",
+   "label": "Fragile"
+  },
+  {
+   "description": "Per stock unit. Used to check location capacity and to choose cartons.",
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break",
+   "label": "Size and Weight"
+  },
+  {
+   "fieldname": "unit_length",
+   "fieldtype": "Float",
+   "label": "Length (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "unit_width",
+   "fieldtype": "Float",
+   "label": "Width (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "unit_height",
+   "fieldtype": "Float",
+   "label": "Height (cm)",
+   "precision": "1"
+  },
+  {
+   "fieldname": "unit_volume",
+   "fieldtype": "Float",
+   "label": "Unit Volume (m³)",
+   "no_copy": 1,
+   "precision": "6",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Empty = the item's weight in ERPNext when it is in kg.",
+   "fieldname": "unit_weight",
+   "fieldtype": "Float",
+   "label": "Unit Weight (kg)",
+   "precision": "3"
+  },
+  {
+   "fieldname": "case_qty",
+   "fieldtype": "Float",
+   "label": "Units per Case",
+   "precision": "2"
+  },
+  {
+   "fieldname": "pallet_qty",
+   "fieldtype": "Float",
+   "label": "Units per Pallet",
+   "precision": "2"
+  },
+  {
+   "description": "Fixed pick locations. When one falls below its minimum, WareFlow creates a replenishment task from reserve stock.",
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Pick Faces"
+  },
+  {
+   "fieldname": "slots",
+   "fieldtype": "Table",
+   "label": "Pick Faces",
+   "options": "WMS Item Slot"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Velocity"
+  },
+  {
+   "fieldname": "velocity_class",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Velocity Class",
+   "no_copy": 1,
+   "options": "\nA\nB\nC",
+   "read_only": 1
+  },
+  {
+   "fieldname": "picks_90d",
+   "fieldtype": "Int",
+   "label": "Picks (Period)",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "units_90d",
+   "fieldtype": "Float",
+   "label": "Units Picked (Period)",
+   "no_copy": 1,
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_picked_on",
+   "fieldtype": "Date",
+   "label": "Last Picked",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "velocity_updated_on",
+   "fieldtype": "Date",
+   "label": "Velocity Updated",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Setup",
+ "name": "WMS Item Profile",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Supervisor",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Operator",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "WMS Inventory Controller",
+   "share": 0,
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "email": 0,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock Manager",
+   "share": 0,
+   "write": 0
+  }
+ ],
+ "search_fields": "item_name,item_group",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "item_name",
+ "track_changes": 1
+}

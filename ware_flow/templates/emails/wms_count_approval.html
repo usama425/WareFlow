@@ -1,0 +1,20 @@
+<div style="font-family: -apple-system, 'Segoe UI', Arial, sans-serif; color: #1f2937; font-size: 14px; line-height: 1.55;">
+	<p style="margin: 0 0 12px;">{{ _("Cycle count {0} in {1} is finished and has differences outside the tolerance. Please review and approve it.").format(doc.name|e, doc.warehouse|e) }}</p>
+	<table style="border-collapse: collapse; margin: 0 0 14px;">
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Lines counted") }}</td><td>{{ doc.counted_lines }} / {{ doc.total_lines }}</td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("With a difference") }}</td><td><b>{{ doc.variance_lines }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Net value") }}</td><td><b>{{ frappe.format_value(doc.variance_value, {"fieldtype": "Currency"}) }}</b></td></tr>
+		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Accuracy") }}</td><td>{{ frappe.format_value(doc.accuracy, {"fieldtype": "Float", "precision": 1}) }}%</td></tr>
+	</table>
+	<table style="border-collapse: collapse; width: 100%; font-size: 13px;">
+		<tr style="background: #e3fafc;"><th style="text-align: left; padding: 6px;">{{ _("Location") }}</th><th style="text-align: left; padding: 6px;">{{ _("Item") }}</th><th style="text-align: right; padding: 6px;">{{ _("Expected") }}</th><th style="text-align: right; padding: 6px;">{{ _("Counted") }}</th><th style="text-align: right; padding: 6px;">{{ _("Value") }}</th></tr>
+		{% for line in lines[:25] %}
+		<tr style="border-bottom: 1px solid #e5e7eb;"><td style="padding: 6px; font-family: monospace;">{{ line.location|e }}</td><td style="padding: 6px;">{{ line.item_code|e }}{% if line.batch_no %}<br><small>{{ line.batch_no|e }}</small>{% endif %}</td>
+			<td style="padding: 6px; text-align: right;">{{ frappe.format_value(line.system_qty, {"fieldtype": "Float"}) }}</td>
+			<td style="padding: 6px; text-align: right;">{{ frappe.format_value(line.recount_qty if line.recounted else line.counted_qty, {"fieldtype": "Float"}) }}</td>
+			<td style="padding: 6px; text-align: right; color: {{ '#c92a2a' if line.variance_value < 0 else '#2b8a3e' }};">{{ frappe.format_value(line.variance_value, {"fieldtype": "Currency"}) }}</td></tr>
+		{% endfor %}
+	</table>
+	{% if lines|length > 25 %}<p style="color: #6b7280;">{{ _("and {0} more line(s).").format(lines|length - 25) }}</p>{% endif %}
+	<p style="margin: 18px 0;"><a href="{{ link }}" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Review the count") }}</a></p>
+</div>

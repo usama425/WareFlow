@@ -1,0 +1,27 @@
+{
+ "content": null,
+ "creation": "2026-11-29 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "scan",
+ "idx": 0,
+ "modified": "2026-11-29 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "WMS Operations",
+ "name": "wms-scanner",
+ "owner": "Administrator",
+ "page_name": "wms-scanner",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "WMS Manager"},
+  {"role": "WMS Supervisor"},
+  {"role": "WMS Operator"},
+  {"role": "WMS Inventory Controller"},
+  {"role": "Stock Manager"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "WareFlow Scanner"
+}
