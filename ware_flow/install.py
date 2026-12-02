@@ -51,7 +51,7 @@ def after_install():
 	create_masters()
 	setup_settings()
 	frappe.db.commit()
-	print(_("WareFlow installed. Open /desk/wareflow to set up your first warehouse."))
+	print(_("WareFlow installed. Open /app/wareflow to set up your first warehouse."))
 
 
 def after_migrate():

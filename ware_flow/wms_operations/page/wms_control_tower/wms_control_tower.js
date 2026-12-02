@@ -83,13 +83,13 @@ ware_flow.ControlTower = class ControlTower {
 		const wh = encodeURIComponent(this.warehouse);
 		this.$root.find(".wf-tower__kpis").html(
 			[
-				this.kpi(__("Putaways open"), k.putaways, `/desk/wms-putaway-task?status=Open&warehouse=${wh}`, "orange"),
-				this.kpi(__("Moves open"), k.moves, `/desk/wms-move-task?status=Open&warehouse=${wh}`, "blue"),
-				this.kpi(__("Waves picking"), k.waves, `/desk/wms-pick-wave?warehouse=${wh}`, "blue"),
-				this.kpi(__("Orders to pack"), k.to_pack, "/desk/wms-pack-station", "purple"),
-				this.kpi(__("Counts open"), k.counts, `/desk/wms-cycle-count?warehouse=${wh}`, "yellow"),
-				this.kpi(__("Exceptions"), k.exceptions, `/desk/wms-exception?status=Open&warehouse=${wh}`, "red"),
-				this.kpi(__("Shipped today"), k.shipped_today, `/desk/wms-packing?warehouse=${wh}`, "green"),
+				this.kpi(__("Putaways open"), k.putaways, `/app/wms-putaway-task?status=Open&warehouse=${wh}`, "orange"),
+				this.kpi(__("Moves open"), k.moves, `/app/wms-move-task?status=Open&warehouse=${wh}`, "blue"),
+				this.kpi(__("Waves picking"), k.waves, `/app/wms-pick-wave?warehouse=${wh}`, "blue"),
+				this.kpi(__("Orders to pack"), k.to_pack, "/app/wms-pack-station", "purple"),
+				this.kpi(__("Counts open"), k.counts, `/app/wms-cycle-count?warehouse=${wh}`, "yellow"),
+				this.kpi(__("Exceptions"), k.exceptions, `/app/wms-exception?status=Open&warehouse=${wh}`, "red"),
+				this.kpi(__("Shipped today"), k.shipped_today, `/app/wms-packing?warehouse=${wh}`, "green"),
 			].join("")
 		);
 		this.$root.find(".wf-tower__waves").html(

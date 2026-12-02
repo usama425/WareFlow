@@ -70,7 +70,7 @@ ware_flow.qty = (value) => {
 };
 
 ware_flow.link = (doctype, name, label) =>
-	`<a href="/desk/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${ware_flow.e(label || name)}</a>`;
+	`<a href="/app/${frappe.router.slug(doctype)}/${encodeURIComponent(name)}">${ware_flow.e(label || name)}</a>`;
 
 // a print format in a new tab, ready to print
 ware_flow.print_url = (doctype, name, format) =>

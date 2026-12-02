@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "ware_flow",
 		"logo": "/assets/ware_flow/images/wareflow-logo.svg",
 		"title": "WareFlow",
-		"route": "/desk/wareflow",
+		"route": "/app/wareflow",
 		"has_permission": "ware_flow.utils.permissions.has_app_permission",
 	}
 ]

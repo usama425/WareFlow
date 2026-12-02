@@ -7,6 +7,6 @@
 		<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("About") }}</td><td>{{ (doc.estimated_minutes or 0)|round|int }} {{ _("minutes") }}</td></tr>
 		{% if doc.priority != "Normal" %}<tr><td style="padding: 3px 14px 3px 0; color: #6b7280;">{{ _("Priority") }}</td><td><b>{{ _(doc.priority)|e }}</b></td></tr>{% endif %}
 	</table>
-	<p style="margin: 18px 0;"><a href="{{ site_url }}/desk/wms-scanner" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the scanner") }}</a>
+	<p style="margin: 18px 0;"><a href="{{ site_url }}/app/wms-scanner" style="background: #0b7285; color: #fff; padding: 9px 18px; border-radius: 6px; text-decoration: none; font-weight: 600;">{{ _("Open the scanner") }}</a>
 		&nbsp; <a href="{{ link }}" style="color: #0b7285;">{{ _("View the wave") }}</a></p>
 </div>

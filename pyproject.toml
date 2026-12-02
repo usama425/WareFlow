@@ -4,12 +4,12 @@ authors = [
     { name = "Usama Abdullah", email = "uabdullah425@gmail.com" }
 ]
 description = "Warehouse management on top of ERPNext Stock: bin locations, rule-based putaway, wave picking with optimised routes, a handheld barcode scanner, pack stations, cycle counts that post Stock Reconciliations, replenishment and warehouse analytics"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 license = { file = "license.txt" }
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=16.0.0" # Installed and managed by bench.
+    # "frappe~=15.0.0" # Installed and managed by bench.
 ]
 
 [build-system]
@@ -20,8 +20,8 @@ build-backend = "flit_core.buildapi"
 name = "ware_flow"
 
 [tool.bench.frappe-dependencies]
-frappe = ">=16.0.0,<17.0.0"
-erpnext = ">=16.0.0,<17.0.0"
+frappe = ">=15.0.0,<16.0.0"
+erpnext = ">=15.0.0,<16.0.0"
 
 [tool.ruff]
 line-length = 110
