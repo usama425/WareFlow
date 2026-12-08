@@ -86,7 +86,7 @@ class WMSWarehouse(Document):
 			"WMS Stock Ledger", {"warehouse": self.name}
 		):
 			frappe.throw(_("WareFlow has stock history for this warehouse: disable it instead."))
-		frappe.db.set_value("WMS Warehouse", self.name, {f: None for f in STANDARD}, update_modified=False)
+		frappe.db.set_value("WMS Warehouse", self.name, dict.fromkeys(STANDARD), update_modified=False)
 		for doctype in ("WMS Pack Station", "WMS Putaway Rule", "WMS Location", "WMS Zone"):
 			for name in frappe.get_all(doctype, filters={"warehouse": self.name}, pluck="name"):
 				frappe.delete_doc(doctype, name, ignore_permissions=True, force=True)
