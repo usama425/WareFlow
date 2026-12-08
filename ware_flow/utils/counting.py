@@ -48,17 +48,17 @@ def lines_for(locations: list[str]) -> list[dict]:
 		)
 		if not rows:
 			lines.append({"location": location, "system_qty": 0, "status": "Pending"})
-		for r in rows:
-			lines.append(
-				{
-					"location": location,
-					"item_code": r.item_code,
-					"item_name": r.item_name,
-					"batch_no": r.batch_no,
-					"system_qty": flt(r.qty),
-					"status": "Pending",
-				}
-			)
+		lines.extend(
+			{
+				"location": location,
+				"item_code": r.item_code,
+				"item_name": r.item_name,
+				"batch_no": r.batch_no,
+				"system_qty": flt(r.qty),
+				"status": "Pending",
+			}
+			for r in rows
+		)
 	return lines
 
 
