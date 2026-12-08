@@ -1,5 +1,7 @@
 """Live updates for the WMS pages, desk notifications and the people to tell."""
 
+import contextlib
+
 import frappe
 
 SUPERVISING = ("WMS Supervisor", "WMS Manager")
@@ -8,12 +10,10 @@ SUPERVISING = ("WMS Supervisor", "WMS Manager")
 def publish(kind: str, warehouse: str | None = None, **data) -> None:
 	"""Tell open WMS pages that something changed in a warehouse; they reload what they show. Only the kind of
 	change and the warehouse are sent, never stock or names."""
-	try:
+	with contextlib.suppress(Exception):
 		frappe.publish_realtime(
 			"wms_update", {"kind": kind, "warehouse": warehouse, **data}, after_commit=True
 		)
-	except Exception:
-		pass
 
 
 def users_with_roles(roles=SUPERVISING) -> list[str]:
@@ -35,7 +35,7 @@ def notify(
 	name: str | None = None,
 ) -> None:
 	"""A Notification Log entry plus an instant pop-up in the desk (see public/js/ware_flow.js)."""
-	users = [u for u in set(users or []) if u and u not in ("Guest",)]
+	users = [u for u in set(users or []) if u and u != "Guest"]
 	if not users:
 		return
 	try:
