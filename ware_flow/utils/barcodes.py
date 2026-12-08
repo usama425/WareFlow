@@ -56,8 +56,7 @@ def code128_values(text: str, code_set: str = "auto") -> list[int]:
 				elif current != "C":
 					values.append(CODE_C)
 				current = "C"
-				for k in range(i, i + use, 2):
-					values.append(int(text[k : k + 2]))
+				values.extend(int(text[k : k + 2]) for k in range(i, i + use, 2))
 				i += use
 				continue
 		if current is None:
@@ -166,9 +165,7 @@ def gtin_forms(code: str) -> list[str]:
 		return [code] if code else []
 	forms = [code, code.zfill(14)]
 	stripped = code.lstrip("0")
-	for n in (13, 12, 8):
-		if len(stripped) <= n:
-			forms.append(stripped.zfill(n))
+	forms.extend(stripped.zfill(n) for n in (13, 12, 8) if len(stripped) <= n)
 	out = []
 	for f in forms:
 		if f not in out:
