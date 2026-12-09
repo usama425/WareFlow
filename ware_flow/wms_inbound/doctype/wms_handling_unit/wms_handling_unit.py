@@ -9,9 +9,12 @@ from frappe.utils import flt
 
 class WMSHandlingUnit(Document):
 	def validate(self):
-		if self.current_location and self.warehouse:
-			if frappe.db.get_value("WMS Location", self.current_location, "warehouse") != self.warehouse:
-				frappe.throw(_("{0} is not a location of {1}.").format(self.current_location, self.warehouse))
+		if (
+			self.current_location
+			and self.warehouse
+			and frappe.db.get_value("WMS Location", self.current_location, "warehouse") != self.warehouse
+		):
+			frappe.throw(_("{0} is not a location of {1}.").format(self.current_location, self.warehouse))
 		for row in self.items:
 			if flt(row.qty) <= 0:
 				frappe.throw(_("Row {0}: the quantity must be more than 0.").format(row.idx))
