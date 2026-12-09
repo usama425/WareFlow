@@ -38,7 +38,7 @@ def picked_lines(wave: str, sales_order: str) -> list:
 		group by i.so_detail, i.item_code, i.batch_no""",
 		(wave, sales_order),
 	):
-		packed[(r[0], r[1], r[2] or None)] = flt(r[3])
+		packed[r[0], r[1], r[2] or None] = flt(r[3])
 	out = []
 	for r in picked:
 		left = flt(r.qty) - packed.get((r.so_detail, r.item_code, r.batch_no or None), 0)
