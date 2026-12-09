@@ -1,6 +1,7 @@
 """Unit tests for the pure warehouse arithmetic and the barcode helpers (no database needed)."""
 
 from datetime import date, datetime, timedelta
+from typing import ClassVar
 
 try:
 	from frappe.tests import UnitTestCase
@@ -137,7 +138,7 @@ class TestLayout(UnitTestCase):
 
 
 class TestAllocation(UnitTestCase):
-	ROWS = [
+	ROWS: ClassVar[list[dict]] = [
 		{
 			"key": "bulk-late",
 			"available": 50,
@@ -264,7 +265,7 @@ class TestPutaway(UnitTestCase):
 
 
 class TestPacking(UnitTestCase):
-	CARTONS = [
+	CARTONS: ClassVar[list[dict]] = [
 		{"name": "S", "volume": 0.01, "max_weight": 5},
 		{"name": "L", "volume": 0.05, "max_weight": 20},
 	]
