@@ -14,6 +14,7 @@ Balances live in WMS Location Stock (one row per location, item and batch, locke
 change is written to WMS Stock Ledger.
 """
 
+import contextlib
 import hashlib
 
 import frappe
@@ -97,7 +98,8 @@ def post(
 			frappe.throw(
 				_("There is no {0} in location {1}.").format(item_code, location), title=_("Not Here")
 			)
-		try:
+		# someone else may have created it a moment ago
+		with contextlib.suppress(frappe.DuplicateEntryError):
 			frappe.get_doc(
 				{
 					"doctype": "WMS Location Stock",
@@ -114,9 +116,6 @@ def post(
 					"first_in_on": now,
 				}
 			).insert(ignore_permissions=True, ignore_links=True, set_name=key)
-		except frappe.DuplicateEntryError:
-			# someone else created it a moment ago
-			pass
 		row = _lock_row(key)
 	new_qty = flt(row.qty) + qty
 	if new_qty < -EPS and not allow_negative:
