@@ -24,9 +24,12 @@ class WMSOperator(Document):
 			seen.add(row.warehouse)
 			if not frappe.db.exists("WMS Warehouse", row.warehouse):
 				frappe.throw(_("{0} is not a WMS warehouse.").format(row.warehouse))
-		if self.last_location and self.warehouses:
-			if frappe.db.get_value("WMS Location", self.last_location, "warehouse") not in seen:
-				self.last_location = None
+		if (
+			self.last_location
+			and self.warehouses
+			and frappe.db.get_value("WMS Location", self.last_location, "warehouse") not in seen
+		):
+			self.last_location = None
 
 	def on_update(self):
 		request_cache("operator_warehouses").pop(self.user, None)
