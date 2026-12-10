@@ -28,8 +28,10 @@ from ware_flow.utils.calculations import (
 	count_variance,
 	due_locations,
 	expected_weight,
+	location_class,
 	location_xy,
 	minutes_between,
+	nearest_neighbour,
 	occupancy,
 	overlaps,
 	pick_minutes,
@@ -42,7 +44,9 @@ from ware_flow.utils.calculations import (
 	s_shape,
 	suggest_cartons,
 	suggest_putaway,
+	two_opt,
 	walk_distance,
+	walk_sequence,
 	weight_ok,
 )
 
@@ -412,3 +416,34 @@ class TestBarcodes(UnitTestCase):
 		self.assertEqual(gs1_parse("00376104250021234569", TODAY)["sscc"], "376104250021234569")
 		self.assertIsNone(gs1_parse("DC1-A-01-2", TODAY))
 		self.assertIsNone(gs1_parse("", TODAY))
+
+
+class TestRouting(UnitTestCase):
+	def test_aisle_index(self):
+		self.assertEqual(
+			[aisle_index(a) for a in ("A", "b", "Z", "AA", "1", "03", "", None)], [0, 1, 25, 26, 0, 2, 0, 0]
+		)
+
+	def test_walk_sequence_orders_aisle_then_bay_then_level(self):
+		order = sorted([("B", 1, 1), ("A", 2, 1), ("A", 1, 2), ("A", 1, 1)], key=lambda r: walk_sequence(*r))
+		self.assertEqual(order, [("A", 1, 1), ("A", 1, 2), ("A", 2, 1), ("B", 1, 1)])
+
+	def test_walk_distance(self):
+		self.assertEqual(walk_distance((0, 5), (0, 20)), 15)  # same aisle
+		self.assertEqual(walk_distance((0, 5), (4, 10)), 4 + 15)  # out the front and back in
+		self.assertEqual(walk_distance((0, 25), (4, 28)), 4 + 7)  # the back cross aisle is shorter
+		self.assertEqual(walk_distance((0, 25), (4, 28), back_cross_aisle=False), 4 + 53)
+
+	def test_nearest_neighbour_and_two_opt(self):
+		def line(a, b):
+			return abs(a - b)
+
+		points = [3, 1, 2]
+		self.assertEqual(nearest_neighbour(points, 0, line), [1, 2, 0])
+		self.assertEqual(two_opt([0, 1, 2], points, 0, dist=line), [1, 2, 0])
+		self.assertEqual(two_opt([0], points, 0, dist=line), [0])
+
+	def test_location_class(self):
+		self.assertEqual(location_class({"storage_class": "Cold"}), "Cold")
+		self.assertEqual(location_class({"zone_storage_class": "Bulk"}), "Bulk")
+		self.assertEqual(location_class({}), "General")
