@@ -62,7 +62,6 @@ def _handheld(
 			int((time.monotonic() - started) * 1000),
 			source,
 		)
-		return {"ok": True, **out}
 	except (frappe.ValidationError, frappe.PermissionError) as e:
 		# undo only this action (a savepoint), keep the request alive for the scan log
 		frappe.db.rollback(save_point="wms_handheld")
@@ -80,6 +79,8 @@ def _handheld(
 			source,
 		)
 		return {"ok": False, "message": message}
+	else:
+		return {"ok": True, **out}
 
 
 def _location_scan(raw: str, warehouse: str) -> dict:
