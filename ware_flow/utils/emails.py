@@ -22,10 +22,11 @@ def _send(recipients, subject: str, template: str, args: dict, reference: tuple 
 			reference_name=reference[1] if reference else None,
 			delayed=True,
 		)
-		return True
 	except Exception:
 		frappe.log_error(title=f"WareFlow: could not send {template}")
 		return False
+	else:
+		return True
 
 
 def link(doctype: str, name: str) -> str:
